@@ -142,7 +142,7 @@ export function start(port = PORT): Promise<Server> {
     });
   });
   return new Promise((resolve) => {
-    server.listen(port, "127.0.0.1", () => resolve(server));
+    server.listen(port, process.env.HOST || "0.0.0.0", () => resolve(server));
   });
 }
 
@@ -157,6 +157,6 @@ if (ranAsMain()) {
     const address = server.address();
     const port = address && typeof address === "object" ? address.port : PORT;
     const key = apiKey() ? "CoinGecko key is set" : "COINGECKO_API_KEY is not set";
-    console.log(`Homonym http://127.0.0.1:${port} (${key})`);
+    console.log(`Homonym listening on port ${port} (${key})`);
   });
 }
