@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Homonym — which Solana mint is this ticker?</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="mark">Homonym</p>
+        <p class="track">Analytics, Data and Media · Long Tail</p>
+      </div>
+      <p class="credit">Data by CoinGecko API</p>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Same ticker. Which mint?</h1>
+        <p class="lede">
+          Paste a Solana mint or a ticker. Homonym reads the mint account on Solana and the CoinGecko
+          records that use that symbol, and puts the identifiers side by side.
+        </p>
+        <p class="disclaimer">
+          This desk reports identifiers, authorities, and where a symbol shows up. It is not investment
+          advice. It does not predict prices or say what to buy, sell, or hold.
+        </p>
+        <form id="form">
+          <label for="q">Mint address or ticker</label>
+          <div class="row">
+            <input id="q" name="q" autocomplete="off" spellcheck="false" placeholder="Mint address or ticker" required />
+            <button type="submit" id="go">Check</button>
+          </div>
+        </form>
+        <div class="examples" aria-label="Examples">
+          <button type="button" data-q="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK mint</button>
+          <button type="button" data-q="So11111111111111111111111111111111111111112">Wrapped SOL</button>
+          <button type="button" data-q="TRUMP">Ticker TRUMP</button>
+        </div>
+        <p id="banner" class="banner" hidden></p>
+      </section>
+      <section id="result" aria-live="polite"></section>
+    </main>
+    <footer>
+      <p>
+        Data by CoinGecko API. Solana mint accounts are read with <code>getAccountInfo</code> on mainnet.
+        Homonym does not fill in numbers the APIs did not return.
+      </p>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>
